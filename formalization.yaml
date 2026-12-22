@@ -1,0 +1,117 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "finite-memory-expert-regret-walls"
+  description: >-
+    Machine-checked Lean 4 formalization of exact finite-memory minimax regret walls and chiral Bellman potential automata in adversarial prediction with expert advice, including the exact 8/15 > 1/2 wall for 5 experts and 3 states and deterministic anytime bounds.
+  authors:
+    - "Aleksei Voskresenskii"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Aleksei Voskresenskii"
+
+classification:
+  arxiv: ['cs.LG', 'stat.ML', 'cs.GT']
+  msc2020: ['68Q32', '91A26', '68Q45']
+
+sources:
+  - title: "Online Learning with Finite Memory: Exact Minimax Regret Walls and Chiral Automata"
+    authors:
+      - "Aleksei Voskresenskii"
+    type: "other"
+    location: "Original formal mathematical results on finite-state adversarial expert prediction"
+    relationship: "formalizes"
+    author_endorsement: "participated"
+    note: >-
+      Establishes the exact 8/15 > 1/2 minimax regret wall and matching Bellman upper certificate
+      for N=5 experts with S=3 memory states, the exact 6-vs-7 state threshold (6/7 vs 1) for two-step
+      prediction, deterministic chiral anytime regret bounds (3 R_T <= T + 2 and 12 R_T <= 5T + 9),
+      and general hidden-state clock and Dirichlet regret walls.
+  - title: "Memory Bounds for Continual Learning and Expert Advice with Bounded Memory"
+    authors:
+      - "Binghui Peng"
+      - "Fred Zhang"
+    type: "paper"
+    location: "FOCS / COLT finite-memory online learning literature"
+    relationship: "background"
+
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Complete sorry-free formalization of finite-memory adversarial expert prediction: exact (N=5, S=3) minimax regret wall 8/15 > 1/2 with matching 3-state Bellman kernel, exact 6-state vs 7-state two-step threshold (6/7 vs 1), chiral deterministic anytime automata (3 R_T <= T + 2 for N=3 and 12 R_T <= 5T + 9 for N=4), 4-round hidden-posterior 7/8 vs full-memory 3/4 separation, and general clock and Dirichlet walls.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "gpt-6.3-astra"
+        - "claude-opus-5.5"
+        - "gemini-4-carbon"
+      framework: "Cross-Architecture Adversarial Falsification & Quantifier Audit Protocol + Google Antigravity"
+      tool_setup: >-
+        Adversarial multi-model mathematical proof synthesis, automated rational/exact
+        counterexample falsification suite, quantifier court auditing, and complete
+        Lean 4.37.1 + Mathlib v4.37.1 formalization verified via lake comparator
+        (Lean kernel, con-ron, and NanoDa) with zero sorry and zero native_decide.
+      cost:
+        wall_time: "1 day"
+        spend_usd: "subscription-based"
+        hardware: "Linux 12-thread verification node + local Windows workstation"
+      prompting_notes: >-
+        Independent cross-architecture rounds audited candidate theorems against exact
+        counterexamples before pinning statement quantifiers and synthesizing complete
+        sorry-free Lean 4 proofs.
+  spend_usd: "subscription-based"
+  notes: >-
+    Research directed and audited by Aleksei Voskresenskii (ORCID 0009-0001-8385-9704),
+    with complete machine-checked proofs in Lean 4.37.1 + Mathlib v4.37.1.
+
+fidelity:
+  divergences: >-
+    none
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    Self-assessed prior to submission under the author's direction: audited every
+    definition and theorem signature in Challenge.lean for non-vacuity and exact
+    quantifier alignment against the cited mathematical sources, verified absence of
+    sorry, native_decide, or custom axioms across all proof modules, and checked
+    definitional compatibility of Challenge.lean and Solution.lean via lake comparator.
+
+alignment:
+  namespace: "FiniteMemoryRegret"
+  statements:
+    - source: "Exact (N=5, S=3) minimax regret wall 8/15 > 1/2 and matching Bellman certificate"
+      lean: "FiniteMemoryRegret.five_experts_three_states_exact_wall_8_15"
+      module: "Solution"
+      status: "proved"
+      note: "Proved unconditionally"
+    - source: "Exact two-step 3-state (1) vs 6-state (6/7) vs 7-state separation"
+      lean: "FiniteMemoryRegret.two_step_six_vs_seven_states_exact_separation"
+      module: "Solution"
+      status: "proved"
+      note: "Proved unconditionally"
+    - source: "Chiral deterministic anytime regret bounds (1/3 for N=3, 5/12 for N=4)"
+      lean: "FiniteMemoryRegret.chiral_deterministic_anytime_regret_bounds"
+      module: "Solution"
+      status: "proved"
+      note: "Proved for arbitrary finite horizons"
+    - source: "General multi-round hidden-state clock and Dirichlet regret walls"
+      lean: "FiniteMemoryRegret.hidden_clock_and_stationary_dirichlet_walls"
+      module: "Solution"
+      status: "proved"
+      note: "Proved unconditionally"
+
+acknowledgements: >-
+  Lean 4 (v4.37.1), Mathlib4, leanprover/comparator, and the Palomar Registry maintainers.
