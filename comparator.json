@@ -7,23 +7,7 @@
     "FiniteMemoryRegret.chiral_deterministic_anytime_regret_bounds",
     "FiniteMemoryRegret.hidden_clock_and_stationary_dirichlet_walls"
   ],
-  "definition_names": [
-    "FiniteMemoryRegret.IsSimplex",
-    "FiniteMemoryRegret.subsetMass",
-    "FiniteMemoryRegret.ForcesObservedStep",
-    "FiniteMemoryRegret.CoversTwoStep",
-    "FiniteMemoryRegret.hitProb",
-    "FiniteMemoryRegret.loss3",
-    "FiniteMemoryRegret.step3",
-    "FiniteMemoryRegret.runChiral3",
-    "FiniteMemoryRegret.loss4",
-    "FiniteMemoryRegret.step4",
-    "FiniteMemoryRegret.runChiral4",
-    "FiniteMemoryRegret.loss53",
-    "FiniteMemoryRegret.phi53",
-    "FiniteMemoryRegret.cmp53",
-    "FiniteMemoryRegret.trans53"
-  ],
+  "definition_names": [],
   "permitted_axioms": [
     "propext",
     "Quot.sound",
