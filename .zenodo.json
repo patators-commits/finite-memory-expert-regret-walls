@@ -1,0 +1,41 @@
+{
+  "title": "Online Learning with Finite Memory: Exact Minimax Regret Walls and Chiral Bellman Potential Automata",
+  "upload_type": "software",
+  "description": "<p>Machine-checked Lean 4 formalization of exact finite-memory minimax regret walls and chiral Bellman potential automata in adversarial prediction with expert advice, including the exact 8/15 &gt; 1/2 wall for 5 experts and 3 states and deterministic anytime bounds. Establishes the exact 8/15 &gt; 1/2 minimax regret wall and matching Bellman upper certificate for N = 5 experts with S = 3 memory states, the exact 6-vs-7 state threshold (6/7 vs 1) for two-step prediction, deterministic chiral anytime regret bounds (3 R_T &lt;= T + 2 and 12 R_T &lt;= 5 T + 9), and general hidden-state clock and Dirichlet regret walls.</p><p>Machine-verified in Lean 4 + Mathlib with zero <code>sorry</code>, connected to the Action Sufficiency formal research program (<a href=\"https://doi.org/10.5281/zenodo.25601139\">doi:10.5281/zenodo.25601139</a>; Concept DOI <a href=\"https://doi.org/10.5281/zenodo.25601138\">10.5281/zenodo.25601138</a>).</p>",
+  "creators": [
+    {
+      "name": "Voskresenskii, Aleksei",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0001-8385-9704"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "formal verification",
+    "Action Sufficiency Theory",
+    "online learning",
+    "expert advice",
+    "finite memory",
+    "minimax regret",
+    "cs.LG",
+    "stat.ML",
+    "cs.GT",
+    "MSC 68Q32",
+    "MSC 91A26",
+    "MSC 68Q45"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25601139",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/patators-commits/finite-memory-expert-regret-walls",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}
