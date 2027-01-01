@@ -2,9 +2,38 @@
 version: "v0.4"
 
 project:
-  name: "finite-memory-expert-regret-walls"
+  name: "Finite-Memory Online Expert Prediction: Observed-State, Two-Step, Deterministic Chiral, and Hidden-State Regret Bounds"
   description: >-
-    Machine-checked Lean 4 formalization of exact finite-memory minimax regret walls and chiral Bellman potential automata in adversarial prediction with expert advice, including the exact 8/15 > 1/2 wall for 5 experts and 3 states and deterministic anytime bounds.
+    Machine-checked Lean 4.37.1 + Mathlib v4.37.1 formalization (zero sorry in Solution and proof
+    modules, zero native_decide) of four finite-state regret theorems in adversarial online
+    prediction with expert advice:
+    (1) Observed-state (N = 5, S = 3) asymptotic rate 8/15 > 1/2 and Bellman potential certificate
+    (five_experts_three_states_exact_wall_8_15): proves in the observed-state single-step model
+    (where the adversary chooses a binary-loss subset after observing the learner's current state
+    s : Fin 3) that every 3-state simplex table incurs single-step regret at least 8/15, and
+    certifies a denominator-12 randomized transition kernel trans53 satisfying one-step Bellman
+    potential inequalities at asymptotic rate 8/15 (yielding a finite-horizon expected regret bound
+    of (8/15) T plus an additive potential difference phi53/15 against each fixed comparator class,
+    rather than an oblivious/hidden-state 8/15 lower bound or expected-max-in-hindsight bound);
+    (2) Two-step N = 3 finite-row separation (two_step_six_vs_seven_states_exact_separation): in
+    the CoversTwoStep binary-loss model using a separate first-round prediction p and selecting one
+    deterministic second-round prediction row q(s) per first-round binary loss pattern (without
+    hidden randomization over rows), proves exact tight minimax values of 1 for 3 rows and 6/7 for
+    at most 6 rows (attained on Bool x Fin 3), and proves that at least 7 rows (7 <= |S|) are
+    necessary to achieve value strictly below 6/7 (leaving 7-state attainability below 6/7 open);
+    (3) Chiral deterministic-update weighted-loss automata (chiral_deterministic_anytime_regret_bounds):
+    for N = 3 and N = 4 experts with deterministic state updates (step3, step4) and fractional
+    prediction weights (2/3, 1/3, 0) and (7/12, 4/12, 1/12, 0), proves anytime weighted-loss regret
+    bounds 3 R_T <= T + 2 and 12 R_T <= 5 T + 9 against every fixed expert i and binary loss
+    sequence (equivalently holding in expectation per fixed loss sequence and fixed comparator
+    expert when sampling one expert per round from those weights); and
+    (4) General multi-round hidden-state lower bounds (hidden_clock_and_stationary_dirichlet_walls):
+    on the family of n-expert loss sequences assigning one fixed expert i zero loss and all other
+    experts unit loss on every round, with hidden-state distributions mu indexed by that same
+    zero-loss expert i, proves the T = t + 1-round clock lower bound (1 - 1/n) + t (1 - m/n) for
+    protocols sharing a common first-round prediction p_0 across candidate experts, and the T-round
+    stationary Dirichlet lower bound T (1 - 1/k) whenever 0 < k and (k - 1) m < n for protocols
+    using one fixed state-to-prediction table p throughout all T rounds.
   authors:
     - "Aleksei Voskresenskii"
   license: "Apache-2.0"
@@ -16,32 +45,64 @@ classification:
   msc2020: ['68Q32', '91A26', '68Q45']
 
 sources:
-  - title: "Online Learning with Finite Memory: Exact Minimax Regret Walls and Chiral Automata"
+  - title: "Finite-Memory Online Expert Prediction: Observed-State, Two-Step, Deterministic Chiral, and Hidden-State Regret Bounds"
     authors:
       - "Aleksei Voskresenskii"
-    type: "other"
-    location: "Original formal mathematical results on finite-state adversarial expert prediction"
-    relationship: "formalizes"
+    type: "original-proof"
+    relationship: "other"
     author_endorsement: "participated"
     note: >-
-      Establishes the exact 8/15 > 1/2 minimax regret wall and matching Bellman upper certificate
-      for N=5 experts with S=3 memory states, the exact 6-vs-7 state threshold (6/7 vs 1) for two-step
-      prediction, deterministic chiral anytime regret bounds (3 R_T <= T + 2 and 12 R_T <= 5T + 9),
-      and general hidden-state clock and Dirichlet regret walls.
-  - title: "Memory Bounds for Continual Learning and Expert Advice with Bounded Memory"
+      First presentation of these four finite-state regret theorems directly in this Lean 4
+      formalization (initial commit December 22, 2026; subsequently referenced within the author's
+      broader Action Sufficiency monograph program doi:10.5281/zenodo.25601139, without a separate
+      preexisting external manuscript containing these proofs). Broader priority in the external
+      literature beyond the cited bounded-memory online learning works has not been independently
+      established by external peer review.
+  - title: "Memory Bounds for the Experts Problem"
+    authors:
+      - "Vaidehi Srinivas"
+      - "David P. Woodruff"
+      - "Ziyu Xu"
+      - "Samson Zhou"
+    id: "https://doi.org/10.1145/3519935.3520069"
+    type: "paper"
+    location: "Proceedings of the 54th Annual ACM SIGACT Symposium on Theory of Computing (STOC 2022), pp. 1158-1171"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Studies asymptotic bit-memory streaming tradeoffs required to achieve sublinear o(T) regret
+      as N and T grow, whereas this formalization analyzes fixed finite-automaton state counts
+      (S < N or small fixed |S|) where constant linear-in-T per-round regret rates arise.
+  - title: "Online Prediction with Bounded Memory"
     authors:
       - "Binghui Peng"
       - "Fred Zhang"
+    id: "https://arxiv.org/abs/2211.06319"
     type: "paper"
-    location: "FOCS / COLT finite-memory online learning literature"
+    location: "Proceedings of the 2023 Annual ACM-SIAM Symposium on Discrete Algorithms (SODA 2023), pp. 1662-1684 (arXiv:2211.06319)"
     relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Analyzes multi-pass / switching-budget sublinear regret algorithms under bounded bit memory
+      growing sublinearly in N, providing background contrast to the fixed finite-state (Fin m)
+      automaton models formalized here.
 
 
 related_formalizations: []
 
 status:
   scope: >-
-    Complete sorry-free formalization of finite-memory adversarial expert prediction: exact (N=5, S=3) minimax regret wall 8/15 > 1/2 with matching 3-state Bellman kernel, exact 6-state vs 7-state two-step threshold (6/7 vs 1), chiral deterministic anytime automata (3 R_T <= T + 2 for N=3 and 12 R_T <= 5T + 9 for N=4), 4-round hidden-posterior 7/8 vs full-memory 3/4 separation, and general clock and Dirichlet walls.
+    Complete sorry-free proofs in Solution and FiniteMemoryRegret.* of all four selected theorems
+    declared (with deliberate sorry placeholders) in Challenge.lean, verified via lake comparator:
+    (1) observed-state (N=5, S=3) single-step lower bound 8/15 > 1/2 and denominator-12 Bellman
+    potential inequality at asymptotic rate 8/15 against fixed comparators;
+    (2) exact two-step N=3 binary-loss values 1 (3 rows) and 6/7 (<= 6 rows) plus necessity of >= 7
+    rows to achieve < 6/7 under separate first-round prediction and single-row second-round
+    selection per binary loss pattern;
+    (3) deterministic-state chiral weighted-loss anytime bounds 3 R_T <= T + 2 (N=3) and
+    12 R_T <= 5 T + 9 (N=4); and
+    (4) general hidden-state clock and stationary-table Dirichlet lower bounds against one fixed
+    zero-loss expert vs unit-loss remaining experts.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -83,35 +144,40 @@ review:
   status: "self-assessed"
   reviewers: []
   notes: >-
-    Self-assessed prior to submission under the author's direction: audited every
-    definition and theorem signature in Challenge.lean for non-vacuity and exact
-    quantifier alignment against the cited mathematical sources, verified absence of
-    sorry, native_decide, or custom axioms across all proof modules, and checked
-    definitional compatibility of Challenge.lean and Solution.lean via lake comparator.
+    Human author self-assessment by Aleksei Voskresenskii (because this Lean formalization is the
+    first presentation of the results, no separate preexisting external manuscript was used for
+    source comparison): compared the Lean definitions (ForcesObservedStep, CoversTwoStep,
+    runChiral3, runChiral4, hitProb) and theorem quantifiers in Challenge.lean directly against the
+    intended mathematical models (observed-state single-step play, separate-first-round /
+    single-second-row two-step play, deterministic-update fractional weighted-loss automata, and
+    single-zero-loss-expert hidden-state sequences) and independent exact rational LP/polytope
+    checks; verified absence of sorry, native_decide, or custom axioms across Solution and all
+    FiniteMemoryRegret.* proof modules (Challenge.lean contains deliberate sorry placeholders); and
+    verified Challenge/Solution compatibility via lake comparator.
 
 alignment:
   namespace: "FiniteMemoryRegret"
   statements:
-    - source: "Exact (N=5, S=3) minimax regret wall 8/15 > 1/2 and matching Bellman certificate"
+    - source: "Original proof: Observed-state (N=5, S=3) 8/15 > 1/2 single-step lower bound and asymptotic-rate 8/15 Bellman potential inequality"
       lean: "FiniteMemoryRegret.five_experts_three_states_exact_wall_8_15"
       module: "Solution"
       status: "proved"
-      note: "Proved unconditionally"
-    - source: "Exact two-step 3-state (1) vs 6-state (6/7) vs 7-state separation"
+      note: "Proves ForcesObservedStep p (8/15) in the observed-state model and the denominator-12 one-step Bellman potential inequality (telescoping in expectation with additive potential term phi53/15 against each fixed comparator)."
+    - source: "Original proof: Two-step N=3 exact values 1 (3 rows) and 6/7 (<= 6 rows) and necessity of >= 7 rows for < 6/7 under single-row selection"
       lean: "FiniteMemoryRegret.two_step_six_vs_seven_states_exact_separation"
       module: "Solution"
       status: "proved"
-      note: "Proved unconditionally"
-    - source: "Chiral deterministic anytime regret bounds (1/3 for N=3, 5/12 for N=4)"
+      note: "Proves tight bounds 1 (Fin 3) and 6/7 (|S| <= 6, matched at Bool x Fin 3) and necessity 7 <= |S| for r < 6/7 when using a separate first-round prediction and one second-round row per loss pattern."
+    - source: "Original proof: Deterministic-state chiral weighted-loss anytime regret bounds (3 R_T <= T + 2 for N=3, 12 R_T <= 5T + 9 for N=4)"
       lean: "FiniteMemoryRegret.chiral_deterministic_anytime_regret_bounds"
       module: "Solution"
       status: "proved"
-      note: "Proved for arbitrary finite horizons"
-    - source: "General multi-round hidden-state clock and Dirichlet regret walls"
+      note: "Proves anytime weighted-loss regret bounds under deterministic state updates with fractional weights (2/3, 1/3, 0) and (7/12, 4/12, 1/12, 0) for arbitrary finite binary loss sequences."
+    - source: "Original proof: Multi-round hidden-state clock and stationary-table Dirichlet lower bounds on single-zero-loss-expert sequences"
       lean: "FiniteMemoryRegret.hidden_clock_and_stationary_dirichlet_walls"
       module: "Solution"
       status: "proved"
-      note: "Proved unconditionally"
+      note: "Proves (1 - 1/n) + t(1 - m/n) with common first-round prediction p_0 and T(1 - 1/k) for (k-1)m < n with fixed state-to-prediction table p against one fixed zero-loss expert and unit losses elsewhere."
 
 acknowledgements: >-
   Lean 4 (v4.37.1), Mathlib4, leanprover/comparator, and the Palomar Registry maintainers.

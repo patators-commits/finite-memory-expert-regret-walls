@@ -12,13 +12,22 @@ public import Mathlib.Tactic.NormNum
 @[expose] public section
 
 /-!
-# Exact Finite-Memory Minimax Regret Walls and Chiral Bellman Certificates in Expert Prediction
+# Finite-Memory Online Expert Prediction: Observed-State, Two-Step, Deterministic Chiral, and Hidden-State Regret Bounds
 
-Standalone statement surface formalizing the exact `8 / 15 > 1 / 2` minimax regret wall and
-matching randomized Bellman upper certificate for `N = 5` experts with `S = 3` states, the exact
-`6 / 7` vs `1` two-step state-count threshold (`S ≤ 6` vs `S = 7`), deterministic chiral anytime
-automata achieving `3 R_T ≤ T + 2` (`N = 3`) and `12 R_T ≤ 5 T + 9` (`N = 4`), and general
-hidden-state clock / Dirichlet minimax regret walls.
+Standalone statement surface formalizing:
+1. Observed-state `(N = 5, S = 3)` single-step lower bound `8 / 15 > 1 / 2` and denominator-12
+   one-step Bellman potential inequality at asymptotic rate `8 / 15` (bounding finite-horizon
+   expected regret against each fixed comparator with an additive `phi53 / 15` potential term);
+2. Two-step `N = 3` binary-loss values `1` (`3` rows) and `6 / 7` (`≤ 6` rows) and necessity of
+   `≥ 7` rows to achieve `< 6 / 7`, under a separate first-round prediction `p` and single
+   second-round row selection `q s` per first-round binary loss pattern;
+3. Deterministic-state chiral automata achieving fractional weighted-loss regret bounds
+   `3 R_T ≤ T + 2` (`N = 3`, weights `2/3, 1/3, 0`) and `12 R_T ≤ 5 T + 9` (`N = 4`, weights
+   `7/12, 4/12, 1/12, 0`); and
+4. General hidden-state clock (`(1 - 1/n) + t (1 - m/n)` with common first-round prediction `p₀`)
+   and stationary-table Dirichlet (`T (1 - 1/k)` for `(k - 1) m < n` with fixed table `p`) lower
+   bounds on single-zero-loss-expert sequences (unit loss on all other experts, state distributions
+   indexed by that zero-loss expert).
 -/
 
 namespace FiniteMemoryRegret
@@ -112,11 +121,13 @@ def trans53 (s a b : Fin 3) (e : Fin 2) : Fin 3 → ℕ :=
     else ![0, 0, 12]
 
 
-/-- **Exact `(N = 5, S = 3)` Minimax Regret Wall (`8 / 15 > 1 / 2`) and Matching Bellman Certificate**:
-for every 3-state simplex table `p : Fin 3 → Fin 5 → ℝ`, an adversary forces single-step regret at
-least `8 / 15` (`= 1/2 + 1/30`, strictly exceeding the naive `1 / 2` Dirichlet pigeonhole bound),
-while the explicit 3-state randomized transition kernel `trans53` (denominator `12`) satisfies all
-Bellman potential inequalities at exact rate `8 / 15`. -/
+/-- **Observed-State `(N = 5, S = 3)` `8 / 15 > 1 / 2` Single-Step Lower Bound and Asymptotic-Rate Bellman Potential Certificate**:
+in the observed-state single-step model (`ForcesObservedStep`, where the adversary chooses a loss
+subset `D` after observing the learner's current state `s : Fin 3`), every 3-state simplex table
+`p : Fin 3 → Fin 5 → ℝ` incurs single-step regret at least `8 / 15` (`> 1 / 2`), while the explicit
+3-state randomized transition kernel `trans53` (denominator `12`) satisfies one-step Bellman
+potential inequalities with potential `phi53` at asymptotic rate `8 / 15` (yielding a finite-horizon
+expected regret bound against each fixed comparator `i` with an additive `phi53 / 15` potential term). -/
 theorem five_experts_three_states_exact_wall_8_15 :
     (1 / 2 : ℝ) < 8 / 15 ∧
     (∀ p : Fin 3 → Fin 5 → ℝ, (∀ s, IsSimplex (p s)) → ForcesObservedStep p (8 / 15)) ∧
@@ -130,9 +141,12 @@ theorem five_experts_three_states_exact_wall_8_15 :
       12 * (8 + 15 * cmp53 a b e i + phi53 s i)) := by
   sorry
 
-/-- **Exact Two-Step Finite-State Separation (`S = 3` vs `S ≤ 6` vs `S ≥ 7` for `N = 3` Experts)**:
-3 states incur minimax two-step regret `1` (tight), at most `6` states incur at least `6 / 7` (tight),
-and achieving two-step regret strictly below `6 / 7` requires at least `7` states. -/
+/-- **Two-Step Single-Row Selection Separation (`3` Rows vs `≤ 6` Rows vs Necessity of `≥ 7` Rows for `N = 3`)**:
+in the `CoversTwoStep` model using a separate first-round prediction `p : Fin 3 → ℝ` and selecting
+one deterministic second-round prediction row `q s : Fin 3 → ℝ` for each first-round binary loss
+pattern, `3` rows achieve tight minimax value `1`, at most `6` rows achieve tight minimax value
+`6 / 7` (attained on `Bool × Fin 3`), and achieving `r < 6 / 7` requires at least `7` rows
+(`7 ≤ Fintype.card S`; attainability below `6 / 7` at `7` rows is not asserted here). -/
 theorem two_step_six_vs_seven_states_exact_separation :
     (∀ (p : Fin 3 → ℝ) (q : Fin 3 → Fin 3 → ℝ) (r : ℝ),
       IsSimplex p → (∀ s, IsSimplex (q s)) → CoversTwoStep p q r → 1 ≤ r) ∧
@@ -148,19 +162,25 @@ theorem two_step_six_vs_seven_states_exact_separation :
       7 ≤ Fintype.card S) := by
   sorry
 
-/-- **Chiral Deterministic Finite-State Anytime Regret Bounds (`1 / 3` for `N = 3`, `5 / 12` for `N = 4`)**:
-for every expert `i` and arbitrary finite binary loss sequence `ls`, the 3-state chiral machine
-satisfies `3 R_T ≤ T + 2` (`runChiral3 i 0 ls ≤ ls.length + 2`) and the 4-state chiral machine
-satisfies `12 R_T ≤ 5 T + 9` (`runChiral4 i 0 ls ≤ 5 * ls.length + 9`). -/
+/-- **Chiral Deterministic-State Fractional Weighted-Loss Anytime Regret Bounds (`1 / 3` for `N = 3`, `5 / 12` for `N = 4`)**:
+for every fixed comparator expert `i` and arbitrary finite binary loss sequence `ls`, the
+deterministic state-update automata (`step3`, `step4`) using fractional prediction weights
+`(2/3, 1/3, 0)` (`N = 3`) and `(7/12, 4/12, 1/12, 0)` (`N = 4`) satisfy weighted-loss regret bounds
+`3 R_T ≤ T + 2` (`runChiral3 i 0 ls ≤ ls.length + 2`) and `12 R_T ≤ 5 T + 9`
+(`runChiral4 i 0 ls ≤ ls.length * 5 + 9`; equivalently holding in expectation per fixed loss
+sequence and fixed expert `i` when sampling one expert per round from those weights). -/
 theorem chiral_deterministic_anytime_regret_bounds :
     (∀ (i : Fin 3) (ls : List (Fin 8)), runChiral3 i 0 ls ≤ (ls.length : ℤ) + 2) ∧
     (∀ (i : Fin 4) (ls : List (Fin 16)), runChiral4 i 0 ls ≤ (ls.length : ℤ) * 5 + 9) := by
   sorry
 
-/-- **General Multi-Round Clock and Stationary Dirichlet Hidden-State Regret Walls**:
-for `n > 0` experts and `m` memory states over `T = t + 1` rounds, every sequence of action tables
-and state distributions incurs worst-expert regret at least `(1 - 1/n) + t (1 - m/n)`; and for any
-stationary `m`-state action table with `(k - 1) * m < n`, incurs at least `T * (1 - 1/k)`. -/
+/-- **General Multi-Round Hidden-State Clock and Stationary-Table Dirichlet Lower Bounds**:
+evaluated on the family of `n`-expert loss sequences (`n > 0`) giving one fixed expert `i : Fin n`
+zero loss and all other experts unit loss on every round, with hidden-state distributions `μ`
+indexed by that same expert `i`: (1) over `T = t + 1` rounds with a common first-round prediction
+`p₀` and round-dependent `m`-state tables `p u`, some expert `i` incurs cumulative regret at least
+`(1 - 1/n) + t (1 - m/n)`; and (2) over `T` rounds with one fixed `m`-state prediction table `p`
+throughout and `(k - 1) * m < n` (`k > 0`), some expert `i` incurs at least `T * (1 - 1/k)`. -/
 theorem hidden_clock_and_stationary_dirichlet_walls :
     (∀ {n m t : ℕ}, 0 < n →
       ∀ (p₀ : Fin n → ℝ) (p : Fin t → Fin m → Fin n → ℝ) (μ : Fin t → Fin n → Fin m → ℝ),
